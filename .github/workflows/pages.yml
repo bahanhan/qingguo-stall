@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-direct
   cancel-in-progress: false
 
 jobs:
@@ -26,7 +26,7 @@ jobs:
       - name: Download Web build
         run: |
           mkdir -p site
-          curl -L --fail --retry 3 -o web.zip "https://aka.doubaocdn.com/s/QPgDM45qlS"
+          curl -L --fail --connect-timeout 20 --max-time 300 --retry 2 -o web.zip "https://p9-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/6df453baa09a4068b1ad93a5afe078dd~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202612292037543387C3D73B51CB8AFF9A&rrcfp=935dee89&x-expires=1799156071&x-signature=NzXgHi%2FQCjU%2BrKextB16d%2BTppcc%3D"
           unzip -o web.zip -d site
           ls -lh site
       - name: Configure Pages
